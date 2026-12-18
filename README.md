@@ -2,7 +2,7 @@
 
 A lighting engine for Dark Souls Remastered (PC, DX11), in the manner of the DS2 Lighting Engine: a `d3d11.dll` proxy replaces the game's lighting at runtime while keeping each area's art direction.
 
-**Status: 2.0 beta, under the user's look review.** The design and the measured frame are in [docs/PLAN_v3.md](docs/PLAN_v3.md). Look questions that come down to taste are tabled in [docs/TASTE_QUESTIONS.md](docs/TASTE_QUESTIONS.md). Its user README is [release/README.txt](release/README.txt). The 1.0 loose-file release this grew out of is described in [docs/PLAN.md](docs/PLAN.md).
+**Status: 2.0.0, the first full release of the DLL engine.** The packaged build, one zip with an installer, is on the [Releases page](https://github.com/Ethanjopro/DSR-Lighting-Engine/releases). The design and the measured frame are in [docs/PLAN_v3.md](docs/PLAN_v3.md). Look questions that come down to taste, some still open, are tabled in [docs/TASTE_QUESTIONS.md](docs/TASTE_QUESTIONS.md). Its user README is [release/README.txt](release/README.txt). The 1.0 loose-file release this grew out of is described in [docs/PLAN.md](docs/PLAN.md).
 
 ## What the engine does
 - **GTAO** in place of the game's SSAO, written into the game's own AO texture (`engine/src/gtao.cpp`).
@@ -49,7 +49,7 @@ So the DLL builds from a clone as it is, while the DrawParam and shader-pack ste
 .\engine\build.ps1                                                             # engine/bin/d3d11.dll
 .venv\Scripts\python.exe tools\build_v4.py --out dist\_v4\sun                  # the 2.0 DrawParam: 1.0 specs plus the sun table
 .venv\Scripts\python.exe tools\maps_table.py --emit engine\data\maps_detect.txt --dp dist\_v4\sun   # refuses on any leak
-.venv\Scripts\python.exe tools\package.py --dp dist\_v4\sun --version 2.0.0-beta8
+.venv\Scripts\python.exe tools\package.py --dp dist\_v4\sun --version 2.0.0
 ```
 The version is `DSRLE_VERSION` in `engine/src/version.h`; `package.py` refuses another one, and refuses a `dsrle.ini` newer than the DLL that has it built in.
 `engine/data/maps_detect.txt` is derived from the DrawParam, so it is git-ignored and must be emitted from the same build that is packaged; `package.py` checks the hashes.

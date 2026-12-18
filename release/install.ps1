@@ -30,6 +30,11 @@ function In-Game([string]$Rel) { Join-Path $GameDir ($Rel -replace '/', '\') }
 function In-Backup([string]$Rel) { Join-Path $backup ($Rel -replace '/', '\') }
 
 # ---- Check everything before changing anything. ----
+foreach ($s in $UninstallerFiles) {
+    if (-not (Test-Path -LiteralPath (Join-Path $here $s) -PathType Leaf)) {
+        throw "$s is missing beside install.ps1. Extract the whole zip and run install.bat again. Nothing was changed."
+    }
+}
 $dataDir = In-Game $DsrleDir
 if ((Test-Path -LiteralPath $dataDir) -and -not (Test-Path -LiteralPath $dataDir -PathType Container)) {
     throw "$dataDir is a file; the engine needs a folder with that name. Nothing was changed."
@@ -112,6 +117,17 @@ if ($notVanilla.Count -and -not $Force) {
 # ---- Changes start here. ----
 New-Item -ItemType Directory -Force $backup | Out-Null
 Save-Record $record $manifest $state
+# The uninstaller goes beside its record, so the folder this ran from can be deleted afterwards. Like the record it
+# is there before any file is replaced: an install that stops halfway can be undone from the game folder.
+foreach ($s in $UninstallerFiles) {
+    $from = Join-Path $here $s
+    $to = Join-Path $backup $s
+    $want = Get-Sha $from
+    if ((Get-ShaOrEmpty $to) -ne $want) {
+        Copy-Item -LiteralPath $from $to -Force
+        if ((Get-Sha $to) -ne $want) { throw "copy failed for DSRLE_backup\$s. No game file was replaced." }
+    }
+}
 
 foreach ($a in $restoreArchives) {
     $e = $a.entry
@@ -238,6 +254,7 @@ foreach ($p in $plan) {
 }
 Save-Record $record $manifest $state
 Write-Output "DSR Lighting Engine $($manifest.version) installed in $GameDir (backups in DSRLE_backup)."
+Write-Output "To remove it later: uninstall.bat in the game's DSRLE_backup folder, or the one beside this installer."
 if ($notVanilla.Count) {
     Write-Warning ("Installed over shader archives that are not vanilla: " + ($notVanilla -join ", ") + ". The shader replacements will not apply for them.")
 }

@@ -8,7 +8,7 @@ DSR Lighting Engine is a hobby mod kept by one person. This page says what the m
 - **No network code.** The DLL links against `kernel32`, `user32`, `bcrypt` and Direct3D only, and its source calls no network or process-launching API.
 - **Files it reads.** From the `dsrle` folder beside it: `dsrle.ini`, `maps.ini`, `shaders.pak`, `shader_names.tsv`, `maps_detect.txt` and the HLSL files in `dsrle\hlsl`, which it compiles while the game runs.
 - **Files it writes.** `dsrle\dsrle.log`, and only on request: frame traces in `dsrle\trace`, copies of unknown shaders in `dsrle\unknown` (`[dev] dump_unknown`), and a screenshot at the path written in `dsrle\trigger_shot`.
-- **The installer.** `install.bat` and `uninstall.bat` run PowerShell scripts with `-ExecutionPolicy Bypass`. They copy files into the game folder, replace the DrawParam files after backing them up to `DSRLE_backup`, and check every file against the SHA-256 in `manifest.json`.
+- **The installer.** `install.bat` and `uninstall.bat` run PowerShell scripts with `-ExecutionPolicy Bypass`. They copy files into the game folder, replace the DrawParam files after backing them up to `DSRLE_backup`, keep a copy of the uninstaller there, and check every file against the SHA-256 in `manifest.json`.
 
 Anyone who can write to the game folder can already change what the game runs, so the files above are trusted as much as the game's own. The trigger files are test hooks: a program that can create `dsrle\trigger_shot` can make the game write an image file wherever the game itself may write.
 

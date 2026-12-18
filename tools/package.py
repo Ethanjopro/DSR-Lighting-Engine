@@ -1,7 +1,7 @@
 """Assemble the release: release/build/DSR_Lighting_Engine-<version>/ (files/, manifest.json, install/uninstall scripts,
 README) plus a zip of it. Inputs: engine/bin/d3d11.dll, engine/data, a DrawParam build (tools/build_v4.py output) and release/.
 
-    .venv\\Scripts\\python.exe tools\\package.py --version 2.0.0-beta1 [--dp dist\\_v4\\sun]
+    .venv\\Scripts\\python.exe tools\\package.py --version 2.0.0 [--dp dist\\_v4\\sun]
 
 It refuses, before writing anything, if an input is missing, if d3d11.dll is older than engine/src or shaders.pak older
 than shaders/features, if engine/data holds a file not on the release list, if the pack carries debug chunks (SPDB embeds
@@ -180,7 +180,7 @@ def local_path_hits(data: bytes) -> list[str]:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build release/build/DSR_Lighting_Engine-<version>.zip")
     ap.add_argument("--dp", default=DEFAULT_DP, help=f"DrawParam build root, holds param/DrawParam/ (default {DEFAULT_DP})")
-    ap.add_argument("--version", required=True, help="for example 2.0.0-beta1")
+    ap.add_argument("--version", required=True, help="for example 2.0.0")
     args = ap.parse_args()
     if not re.fullmatch(r"[0-9][0-9A-Za-z.+-]*", args.version):
         fail(f"not a version: {args.version}")
@@ -239,6 +239,12 @@ def main() -> None:
     check_detect(payload["dsrle/maps_detect.txt"], {rel: payload[rel] for rel in DRAWPARAM}, args.dp)
 
     scripts = {s: read(ROOT / "release" / s) for s in SCRIPTS}
+    # cmd.exe can lose a label in a batch file with bare line feeds, whatever the checkout wrote.
+    for s in scripts:
+        if s.endswith(".bat"):
+            scripts[s] = scripts[s].replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    if f"Version {args.version}".encode("utf-8") not in scripts["README.txt"]:
+        fail(f"release/README.txt does not say 'Version {args.version}'")
     allow = allowlist()
     for rel, data in payload.items():
         if not allow.fullmatch(rel):

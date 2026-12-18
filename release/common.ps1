@@ -36,6 +36,9 @@ function Find-GameDir {
     return $null
 }
 
+# What install.ps1 copies into DSRLE_backup, so the mod can be removed without the folder it was installed from.
+$UninstallerFiles = @("uninstall.bat", "uninstall.ps1", "common.ps1")
+
 function Resolve-GameDir([string]$GameDir) {
     # -GameDir "X:\...\DARK SOULS REMASTERED\" (tab completion adds the last backslash): Windows turns \" into a
     # literal quote, so the argument arrives as  X:\...\REMASTERED"  - strip it.

@@ -1,5 +1,10 @@
 DSR LIGHTING ENGINE
 A lighting overhaul for DARK SOULS: REMASTERED (PC, Steam, DX11)
+Version 2.0.0
+
+Quick start: close the game, extract this whole zip to a folder, double-click install.bat, start the game.
+A line at the top of the screen names the version when it is running, and F10 compares with the plain game.
+To remove the mod, double-click uninstall.bat. Play offline; see Online play below.
 
 What it is
 ----------
@@ -148,14 +153,15 @@ maps, events or saves on disk.
 
 Install
 -------
-1. Close the game and extract the zip. Keep the extracted folder: its uninstall.bat removes the mod
-   (a later version's uninstall.bat works too).
+1. Close the game and extract the whole zip to a folder. install.bat does not work from inside the
+   zip, and says so.
 2. Double-click install.bat.
    The game folder is found through Steam. If it is somewhere unusual, run from a command prompt
    in this folder:   install.bat -GameDir "X:\...\DARK SOULS REMASTERED"
    Leave off any backslash at the end of that path. With one, a -Force after it is not seen, and the
    installer stops and says so.
-   Every replaced file is backed up first, to <game>\DSRLE_backup.
+   Every replaced file is backed up first, to <game>\DSRLE_backup. A copy of the uninstaller goes
+   there too, so the extracted folder can be deleted once the install is done.
 
 The installer refuses to run while the game is running. It stops without changing anything if:
 * The game folder has a d3d11.dll that is not this mod's. It names the file. install.bat -Force backs
@@ -181,8 +187,9 @@ dsrle\maps.ini is always replaced, so keep your own per-map values in dsrle.ini.
 
 Uninstall
 ---------
-Close the game and double-click uninstall.bat. It works on an install by any earlier version, 1.0
-included.
+Close the game and double-click uninstall.bat, either the one in the game's DSRLE_backup folder or
+the one in the extracted folder. It works on an install by any earlier version, 1.0 included; the betas
+left no copy in the game folder, so for those use the extracted one.
 * d3d11.dll is removed if it is the one this mod installed. If the installer backed up another mod's
   d3d11.dll, that file is put back. A d3d11.dll that is not this mod's is not deleted. The one exception:
   after an install that was interrupted while copying d3d11.dll and never finished, whatever file has
@@ -216,9 +223,10 @@ Compatibility
   shader in the game's executable. If an update changes it the image looks washed out and dsrle\dsrle.log
   says so; set [hdr] enabled = 0 until this mod is updated.
 * Ambient Occlusion must be on in the game's own settings: the engine's passes run where the game's
-  ambient occlusion does. With it off the engine turns itself off after two seconds, says so at the top
-  of the screen and in dsrle\dsrle.log, and the game looks as it does without the mod until the setting
-  is turned back on.
+  ambient occlusion does. With it off the engine is built to turn itself off after two seconds, say so
+  at the top of the screen and in dsrle\dsrle.log, and leave the game looking as it does without the
+  mod until the setting is turned back on. That was tested by hiding the game's ambient occlusion pass
+  from the engine, not with the setting itself.
 * The anti-aliasing improvements apply to the game's TAA pass (tested with anti-aliasing on). With
   anti-aliasing off they do nothing.
 * With native HDR on, overlays such as Steam's draw for an SDR screen and may look dim. If Windows HDR is

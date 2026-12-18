@@ -19,6 +19,11 @@ trap { [Console]::Error.WriteLine("ERROR: " + $_.Exception.Message); exit 1 }
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 . (Join-Path $here "common.ps1")
+# The copy install.ps1 leaves in the game's DSRLE_backup folder is in the game it belongs to.
+if (-not $GameDir -and (Split-Path -Leaf $here) -ieq "DSRLE_backup") {
+    $parent = Split-Path -Parent $here
+    if (Test-Path -LiteralPath (Join-Path $parent "DarkSoulsRemastered.exe")) { $GameDir = $parent }
+}
 $GameDir = Resolve-GameDir $GameDir
 
 $backup = Join-Path $GameDir "DSRLE_backup"
